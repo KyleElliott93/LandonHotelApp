@@ -114,9 +114,8 @@ export interface Roomsearch{
 export interface Room{
   id:string;
   roomNumber:string;
-  price:string;
+  price:number;
   links:string;
-
 }
 export class ReserveRoomRequest {
   roomId:string;
