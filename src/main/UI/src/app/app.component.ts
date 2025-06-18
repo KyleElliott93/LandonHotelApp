@@ -18,6 +18,7 @@ export class AppComponent implements OnInit{
   constructor(private httpClient:HttpClient){}
 
   private baseURL:string='http://localhost:8080';
+  private welcomeURL:string = 'http://localhost:8080/api/welcome';
 
   private getUrl:string = this.baseURL + '/room/reservation/v1/';
   private postUrl:string = this.baseURL + '/room/reservation/v1';
@@ -27,8 +28,20 @@ export class AppComponent implements OnInit{
   request!:ReserveRoomRequest;
   currentCheckInVal!:string;
   currentCheckOutVal!:string;
+  welcomeMessage!:string;
 
     ngOnInit(){
+
+      this.getWelcomeMessage().subscribe(
+        welcomeMessage=>{
+          console.log(Object.values(welcomeMessage));
+          this.welcomeMessage=<any>Object.values(welcomeMessage);
+        }
+      );
+
+
+
+
       this.roomsearch= new FormGroup({
         checkin: new FormControl(' '),
         checkout: new FormControl(' ')
@@ -83,6 +96,10 @@ export class AppComponent implements OnInit{
        return this.httpClient.get(this.baseURL + '/room/reservation/v1?checkin='+ this.currentCheckInVal + '&checkout='+this.currentCheckOutVal, {responseType: 'json'});
     }
 
+    getWelcomeMessage(): Observable<any>{
+      return this.httpClient.get(this.welcomeURL, {responseType: 'json'});
+    }
+
   }
 
 
@@ -91,7 +108,6 @@ export interface Roomsearch{
     checkin:string;
     checkout:string;
   }
-
 
 
 
@@ -116,6 +132,7 @@ export class ReserveRoomRequest {
     this.checkout = checkout;
   }
 }
+
 
 /*
 var ROOMS: Room[]=[
