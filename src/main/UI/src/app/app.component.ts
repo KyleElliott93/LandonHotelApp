@@ -29,6 +29,9 @@ export class AppComponent implements OnInit{
   currentCheckInVal!:string;
   currentCheckOutVal!:string;
   welcomeMessage!:string;
+  UTC!:string;
+  ET!:string;
+  MT!:string;
 
     ngOnInit(){
 
@@ -36,6 +39,15 @@ export class AppComponent implements OnInit{
         welcomeMessage=>{
           console.log(Object.values(welcomeMessage));
           this.welcomeMessage=<any>Object.values(welcomeMessage);
+        }
+      );
+
+      this.getTimeZones().subscribe(
+        timeZone=>{
+          console.log(Object.values(timeZone));
+          this.UTC=<any>Object.values(timeZone)[0];
+          this.ET=<any>Object.values(timeZone)[1];
+          this.MT=<any>Object.values(timeZone)[2];
         }
       );
 
@@ -98,6 +110,10 @@ export class AppComponent implements OnInit{
 
     getWelcomeMessage(): Observable<any>{
       return this.httpClient.get(this.welcomeURL, {responseType: 'json'});
+    }
+
+    getTimeZones(): Observable<any> {
+      return this.httpClient.get(this.baseURL + '/api/timezone', {responseType: 'json'});
     }
 
   }

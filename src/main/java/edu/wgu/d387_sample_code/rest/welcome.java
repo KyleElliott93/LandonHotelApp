@@ -22,7 +22,7 @@ public class welcome {
 
     private String englishMessage;
     private String frenchMessage;
-    private String combinedMessage;
+
     static ExecutorService messageExecutor = newFixedThreadPool(5);
 
     @PostConstruct
