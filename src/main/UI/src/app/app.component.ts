@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {FormControl, FormGroup} from '@angular/forms';
 import {HttpClient, HttpResponse,HttpHeaders} from "@angular/common/http";
 import { Observable } from 'rxjs';
+import { Location, LocationStrategy } from "@angular/common";
 import {map} from "rxjs/operators";
 
 
@@ -15,10 +16,11 @@ import {map} from "rxjs/operators";
 })
 export class AppComponent implements OnInit{
 
-  constructor(private httpClient:HttpClient){}
+  constructor(private httpClient:HttpClient, private location:Location, private locationStrategy:LocationStrategy){}
 
-  private baseURL:string='http://localhost:8080';
-  private welcomeURL:string = 'http://localhost:8080/api/welcome';
+  // private baseURL:string='http://localhost:8080';
+  private baseURL:string=this.location.path();
+  private welcomeURL:string = this.baseURL + '/api/welcome';
 
   private getUrl:string = this.baseURL + '/room/reservation/v1/';
   private postUrl:string = this.baseURL + '/room/reservation/v1';
